@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مولّد عقود المصمم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#e9ecf3;--card:#fff;--bt:#1d2540;--accent:#27337a;--gold:#f2b632;--line:#d9dde8;--mute:#6b7390;--field:#f6f7fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141829;--card:#1f2540;--bt:#e8ebf7;--line:#343c63;--mute:#9aa3c7;--field:#171c33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141829;--card:#1f2540;--bt:#e8ebf7;--line:#343c63;--mute:#9aa3c7;--field:#171c33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--bt);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:780px;margin:0 auto;padding:14px}
+h1{font-size:24px;margin:6px 0 2px}
+.note{font-size:13px;color:var(--mute);margin:0 0 12px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.form h2{font-size:15px;margin:14px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--gold)}
+.form h2:first-child{margin-top:0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+.f.w{grid-column:1/-1}
+.f input,.f select,.f textarea{font:inherit;font-size:15px;color:var(--bt);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.f textarea{min-height:78px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--bt);grid-column:1/-1}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.btns button{font:inherit;font-size:14px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--bt);cursor:pointer}
+.btns button.main{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.sheet{background:#fff;color:#1d2540;border-radius:6px;box-shadow:0 2px 14px rgba(20,30,70,.18);overflow:hidden}
+.sh{background:#27337a;color:#fff;padding:22px 26px;border-bottom:6px solid #f2b632}
+.sh h2{margin:0;font-size:28px;font-weight:800}
+.sh p{margin:2px 0 0;font-size:14px;opacity:.9}
+.doc{padding:22px 26px;font-size:15px}
+.doc h3{margin:18px 0 4px;font-size:16px;color:#27337a}
+.doc h3:first-child{margin-top:0}
+.doc p{margin:0 0 6px}
+.doc ul{margin:0 0 6px;padding-inline-start:22px}
+.v{font-weight:700;border-bottom:1px dotted #8a93b5}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.sig div{border-top:1px solid #1d2540;padding-top:6px;text-align:center;font-size:14px}
+@media (max-width:600px){.g,.sig{grid-template-columns:1fr}.doc,.sh{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مولّد عقود المصمم</h1>
+  <p class="note">املأ البيانات والعقد بيتكتب قدامك. ده نموذج استرشادي، وللمبالغ الكبيرة راجعه مع محامٍ.</p>
+
+  <section class="form">
+    <h2>الأطراف</h2>
+    <div class="g">
+      <label class="f">اسم المصمم<input id="me" placeholder="اسمك الكامل"></label>
+      <label class="f">اسم العميل<input id="cl" placeholder="اسم العميل أو الشركة"></label>
+    </div>
+    <h2>المشروع</h2>
+    <div class="g">
+      <label class="f w">اسم المشروع<input id="title" placeholder="مثال: هوية بصرية لمطعم"></label>
+      <label class="f w">وصف العمل<textarea id="scope" placeholder="اكتب باختصار المطلوب تنفيذه"></textarea></label>
+      <label class="f w">المخرجات (كل سطر بند)<textarea id="deliv" placeholder="لوجو بثلاث نسخ&#10;ألوان وخطوط الهوية&#10;ملفات مفتوحة AI وPDF"></textarea></label>
+    </div>
+    <h2>المدة والمقابل</h2>
+    <div class="g">
+      <label class="f">تاريخ البدء<input id="start" type="date"></label>
+      <label class="f">مدة التسليم بالأيام<input id="days" type="number" min="1" value="14"></label>
+      <label class="f">السعر الإجمالي<input id="price" type="number" min="0" placeholder="0"></label>
+      <label class="f">العملة<select id="cur"><option>جنيه مصري</option><option>دولار</option><option>ريال سعودي</option><option>درهم إماراتي</option></select></label>
+      <label class="f">الدفعة المقدمة %<input id="dep" type="number" min="0" max="100" value="50"></label>
+      <label class="f">المدينة<input id="city" placeholder="القاهرة"></label>
+    </div>
+    <h2>التعديلات والحقوق</h2>
+    <div class="g">
+      <label class="f">عدد جولات التعديل المشمولة<input id="rev" type="number" min="0" value="2"></label>
+      <label class="f">سعر الجولة الإضافية<input id="extra" type="number" min="0" placeholder="0"></label>
+      <label class="f w">انتقال حقوق الملكية<select id="rights"><option value="0">تنتقل للعميل بعد السداد الكامل</option><option value="1">يحتفظ بها المصمم ويمنح العميل ترخيص استخدام</option></select></label>
+      <label class="chk"><input id="port" type="checkbox" checked> يحق للمصمم عرض العمل في معرض أعماله</label>
+    </div>
+  </section>
+
+  <div class="btns">
+    <button class="main" id="pdf">تحميل العقد PDF</button>
+    <button id="save">حفظ بياناتي</button>
+  </div>
+
+  <article class="sheet" id="sheet">
+    <header class="sh"><h2>عقد تنفيذ أعمال تصميم</h2><p id="hd"></p></header>
+    <div class="doc" id="doc"></div>
+  </article>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v=(x,ph)=>'<span class="v">'+(String(x).trim()?esc(x):ph)+'</span>';
+const n=x=>(parseFloat(x)||0).toLocaleString('ar-EG',{maximumFractionDigits:2});
+const dt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}):'';
+function render(){
+  const cur=$('cur').value,price=parseFloat($('price').value)||0;
+  const dp=Math.min(100,parseFloat($('dep').value)||0);
+  const dep=price*dp/100,rest=price-dep;
+  const items=$('deliv').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const list=items.length?'<ul>'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'<p>'+v('','.....................')+'</p>';
+  const rev=parseInt($('rev').value,10)||0,extra=parseFloat($('extra').value)||0;
+  $('hd').textContent=($('city').value?$('city').value+'، ':'')+(dt($('start').value)||'');
+  let h='';
+  h+='<h3>البند الأول: أطراف العقد</h3><p>تم الاتفاق بين المصمم '+v($('me').value,'..............')+' (الطرف الأول)، والعميل '+v($('cl').value,'..............')+' (الطرف الثاني)، على تنفيذ المشروع الموضح أدناه وفق الشروط التالية.</p>';
+  h+='<h3>البند الثاني: نطاق العمل</h3><p>مشروع '+v($('title').value,'..............')+'.</p>';
+  if($('scope').value.trim())h+='<p>'+esc($('scope').value).replace(/\n/g,'<br>')+'</p>';
+  h+='<p>المخرجات المتفق عليها:</p>'+list+'<p>أي عمل خارج هذا النطاق يُتفق عليه كتابةً ويُحاسب عليه بشكل منفصل.</p>';
+  h+='<h3>البند الثالث: مدة التنفيذ</h3><p>يبدأ العمل في '+v(dt($('start').value),'..........')+' وتكون مدة التسليم '+v(n($('days').value),'..')+' يومًا من تاريخ البدء واستلام الدفعة المقدمة والمواد اللازمة من العميل. يتأخر موعد التسليم بقدر التأخير في رد العميل أو تسليم المواد.</p>';
+  h+='<h3>البند الرابع: المقابل المالي</h3><p>إجمالي قيمة المشروع '+v(price?n(price)+' '+cur:'','..........')+'، يُسدد كالتالي:</p><ul><li>دفعة مقدمة '+v(n(dp)+'%','')+(price?' ('+n(dep)+' '+cur+')':'')+' قبل بدء العمل.</li><li>الباقي '+v(n(100-dp)+'%','')+(price?' ('+n(rest)+' '+cur+')':'')+' عند التسليم النهائي وقبل إرسال الملفات المفتوحة.</li></ul>';
+  h+='<h3>البند الخامس: التعديلات</h3><p>يشمل السعر '+v(n(rev),'..')+' جولة تعديل على التصميم المقترح.'+(extra?' كل جولة إضافية بعد ذلك بمبلغ '+v(n(extra)+' '+cur,'')+'.':' الجولات الإضافية يُتفق على سعرها قبل تنفيذها.')+' التغيير الكامل في فكرة التصميم بعد الموافقة عليها يُعتبر عملًا جديدًا.</p>';
+  h+='<h3>البند السادس: حقوق الملكية</h3><p>'+($('rights').value==='0'?'تنتقل حقوق استخدام التصميم النهائي إلى الطرف الثاني بعد سداد كامل المبلغ المستحق، وقبل ذلك يظل التصميم ملكًا للطرف الأول.':'يحتفظ الطرف الأول بحقوق الملكية، ويمنح الطرف الثاني ترخيصًا باستخدام التصميم النهائي في نشاطه بعد سداد كامل المبلغ.')+(($('port').checked)?' ويحق للطرف الأول عرض العمل في معرض أعماله ووسائل ترويجه.':' ولا يحق للطرف الأول نشر العمل دون موافقة الطرف الثاني.')+'</p>';
+  h+='<h3>البند السابع: مسؤوليات العميل</h3><p>يلتزم الطرف الثاني بتوفير النصوص والصور والمعلومات اللازمة في الوقت المناسب، ويتحمل مسؤولية ملكيته لها وحقه في استخدامها.</p>';
+  h+='<h3>البند الثامن: الإلغاء</h3><p>إذا ألغى الطرف الثاني المشروع بعد بدء العمل، فالدفعة المقدمة غير مستردة، ويُحاسب على ما أُنجز زيادة عنها. وإذا تعذر على الطرف الأول إكمال العمل، يرد ما يقابل الجزء غير المنفذ.</p>';
+  h+='<h3>البند التاسع: الخلافات</h3><p>يحاول الطرفان حل أي خلاف وديًا أولًا، وإن تعذر ذلك يُحال إلى الجهة المختصة'+($('city').value?' في '+esc($('city').value):'')+'.</p>';
+  h+='<div class="sig"><div>الطرف الأول: '+esc($('me').value||'.........')+'<br>التوقيع</div><div>الطرف الثاني: '+esc($('cl').value||'.........')+'<br>التوقيع</div></div>';
+  $('doc').innerHTML=h;
+}
+document.querySelectorAll('.form input,.form select,.form textarea').forEach(e=>e.addEventListener('input',render));
+
+const KEY='contract-defaults',F=['me','city','cur','dep','rev','extra','rights'];
+$('save').onclick=()=>{
+  try{const o={};F.forEach(k=>o[k]=$(k).value);o.port=$('port').checked;localStorage.setItem(KEY,JSON.stringify(o));$('save').textContent='تم الحفظ'}
+  catch(e){$('save').textContent='تعذر الحفظ'}
+  setTimeout(()=>$('save').textContent='حفظ بياناتي',1600);
+};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){F.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});$('port').checked=!!o.port}}catch(e){}
+$('start').value=new Date().toISOString().slice(0,10);
+
+$('pdf').onclick=async()=>{
+  const b=$('pdf'),old=b.textContent;
+  if(!window.html2canvas||!window.jspdf){b.textContent='تعذر التحميل، تأكد من الإنترنت';setTimeout(()=>b.textContent=old,2500);return}
+  b.textContent='جاري التجهيز...';b.disabled=true;
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const c=await html2canvas($('sheet'),{scale:2,backgroundColor:'#ffffff',windowWidth:900,onclone:d=>{const s=d.getElementById('sheet');s.style.boxShadow='none';s.style.borderRadius='0'}});
+    const pdf=new window.jspdf.jsPDF('p','mm','a4');
+    const w=210,ph=297,h=c.height*w/c.width,img=c.toDataURL('image/jpeg',0.95);
+    const pages=Math.max(1,Math.ceil(h/ph-0.01));
+    for(let i=0;i<pages;i++){if(i)pdf.addPage();pdf.addImage(img,'JPEG',0,-i*ph,w,h)}
+    pdf.save('contract-'+(($('cl').value||'client').trim().replace(/\s+/g,'-'))+'.pdf');
+  }catch(e){b.textContent='حصل خطأ، جرّب تاني';setTimeout(()=>b.textContent=old,2500);b.disabled=false;return}
+  b.textContent=old;b.disabled=false;
+};
+render();
+</script>
+</body>
+</html>
